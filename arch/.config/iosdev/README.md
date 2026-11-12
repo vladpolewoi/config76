@@ -65,6 +65,27 @@ Two things `prune` deliberately leaves alone, both worth checking by hand when s
   `xcrun simctl erase <udid>` on the fat ones. Nothing in this pipeline creates simulators:
   the ~24 devices are the stock set Xcode ships per runtime, so the growth is data, not count.
 
+## Slim simulators — simslim (adopted 2026-11-12)
+
+A stock iOS 27 simulator runs ~200 processes and **8.2 GB** on the Mac's 16 GB — half the machine
+before Xcode starts. [simslim](https://github.com/MobAI-App/simslim) (MIT, `brew install
+mobai-app/tap/simslim`, on the Mac since 0.14.0) switches off the ~173 background daemons a test run
+never needs (Siri, Spotlight, widgets, iCloud, photo analysis…): **2.4 GB, 72–80 processes**. Measured
+on Tend's suite: 929/929 green on the slim clone, 28 s vs 38 s warm on stock.
+
+    simslim clone <stock-udid> "iPhone 17 Pro slim"   # never slim the original — the clone is the backup
+    simslim on <clone-udid>                          # ~3 s; survives reboots (overrides are per device)
+    simslim measure <udid>                           # phys_footprint of a booted simulator
+    simslim status <udid>                            # booted only: N/173 labels disabled
+    simslim off <udid>                               # back to stock
+    simslim disk-plan <udid>                         # read-only: reclaimable simulator data
+
+Pin the **slim clone** as `TEST_DESTINATION` in a repo's `.iosdev`; keep the stock device for
+screenshots and anything that needs push, iCloud, StoreKit or Siri (`simslim doctor <udid> --requires
+push,storekit` tells you what a slim device can't do). A new runtime or a re-created device comes up
+stock — `simslim verify <udid> --profile …` catches the drift. It is **not** a UI driver: no taps, no
+scrolls.
+
 ## Config
 
 - **Tool:** `~/.local/bin/iosdev`
