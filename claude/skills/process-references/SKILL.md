@@ -34,6 +34,11 @@ into the vault. The data contract is `~/code/reference76/docs/SYNC.md`; the MCP 
      embedded data (`__NEXT_DATA__`, a `$R[…]` stream, a `contentUrl`); Higgsfield keeps the post text in a
      binary `contentUrl` blob that a strings pass (`re.findall` of printable runs) reads in full, with the
      post's video and file URLs beside it. Download into the session scratchpad, not the vault.
+   - **"No speech" is a claim to check, not a fact.** Whisper's VAD filter drops real speech now and then (run 11:
+     a Spanish poem reading, №92, and an English talking head, №94, both came back 0 words). If the frames show
+     someone talking, the caption mentions a voice, or Vlad's note mentions the words, rerun
+     `scripts/novad.py lang:<mp4>` (no VAD, language forced) **in the foreground**: background runs were killed.
+     Only then call a reel music-only.
    - Music-only reels (most edits): the stock 15-frame sheet is too sparse for a 15 s reel. Make a 20-frame sheet
      (`scripts/sheet.sh <mp4> <out.jpg>`) and the cut list (`scripts/cuts.sh <mp4>`), read the edit from those
      (in a `while read` loop give each call `</dev/null`, or ffmpeg eats the loop's input: run 8 lost a letter of a code);
