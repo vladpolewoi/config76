@@ -38,7 +38,13 @@ into the vault. The data contract is `~/code/reference76/docs/SYNC.md`; the MCP 
      a Spanish poem reading, №92, and an English talking head, №94, both came back 0 words). If the frames show
      someone talking, the caption mentions a voice, or Vlad's note mentions the words, rerun
      `scripts/novad.py lang:<mp4>` (no VAD, language forced) **in the foreground**: background runs were killed.
-     Only then call a reel music-only.
+     Only then call a reel music-only. A 4-word Chinese line ("优优独播剧场 — YoYo Television Series Exclusive") is
+     Whisper's stock hallucination on music or song, not speech (run 12, №98: the real audio was a folk song).
+   - **"speech 0 words" in `post.md` can mean the transcriber died.** Never start a second Whisper (novad, a voice
+     note) while the batch transcribes: at ~3 GB free, earlyoom SIGTERMs the batch and `fetch-ig.py` still writes
+     every remaining `post.md` with "speech 0 words" (run 12: 17 of 23 reels). Before trusting it, count
+     `media/*.transcript.txt` against the videos (or `journalctl -u earlyoom --since -1h`), and rerun the missing
+     ones with `transcribe.py` in the foreground, ~8 per call.
    - Music-only reels (most edits): the stock 15-frame sheet is too sparse for a 15 s reel. Make a 20-frame sheet
      (`scripts/sheet.sh <mp4> <out.jpg>`) and the cut list (`scripts/cuts.sh <mp4>`), read the edit from those
      (in a `while read` loop give each call `</dev/null`, or ffmpeg eats the loop's input: run 8 lost a letter of a code);
@@ -95,6 +101,15 @@ into the vault. The data contract is `~/code/reference76/docs/SYNC.md`; the MCP 
   content worth remembering), **Process** (what went wrong or could be better; if you changed the routing
   map or this skill, say what).
 - Improve as you go: a recurring problem in *Process* → fix it in the map or this file, not just the journal.
+- **Tell the projects that need a save** (Vlad, 2026-11-15: *"notify other projects what might need them … leave a
+  note … then session can pick up"*). A save written into a code repo, or useful to a project with its own Claude
+  sessions (intelect, youthbanner, Tend, a film in progress…): add an item to that project's
+  `~/.claude/projects/-home-user76-code-<repo>/memory/reference76-inbox.md` (create it with frontmatter, type
+  `project`, plus one line in that folder's `MEMORY.md`, which every session there loads). Each item: date, run,
+  №, what landed where (files left uncommitted), what Vlad wants done. Sessions strike items when they act. In
+  the repo itself, still only a new file + one appended line, checked with `git status`, never committed.
+- An edit Vlad asks to *name* or keep "as a separate style" → a row in *Styles by name* at the top of
+  [[Edits & Motion — Moodboard]].
 
 ## Report
 
