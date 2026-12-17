@@ -85,7 +85,8 @@
   "enabledPlugins": {
     "caveman@caveman": false,
     "swift-lsp@claude-plugins-official": true,
-    "design@synced": false
+    "design@synced": false,
+    "grill-with-docs@synced": false
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -167,5 +168,28 @@
   "outputStyle": "Terse",
   "bashOutputMaxChars": 8000,
   "autoCompactWindow": 300000,
-  "skillListingBudgetFraction": 0.004
+  "skillListingBudgetFraction": 0.002,
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Google Drive"
+    },
+    {
+      "serverName": "claude.ai Google Docs"
+    },
+    {
+      "serverName": "claude.ai Google Sheets"
+    },
+    {
+      "serverName": "claude.ai Google Slides"
+    },
+    {
+      "serverName": "claude.ai Claude Docs"
+    },
+    {
+      "serverName": "claude.ai HyperFrames by HeyGen"
+    },
+    {
+      "serverName": "claude.ai Mobbin"
+    }
+  ]
 }

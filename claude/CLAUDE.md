@@ -72,7 +72,6 @@ instance — no per-query cost, no rate limit, no third party sees the queries.
   say so in its prompt — a fresh agent defaults to `WebSearch` otherwise.
 - Fall back to `WebSearch` / Tavily / Brave only when searxng errors or returns
   nothing usable, and say which query needed the fallback.
-- `context7` still wins for library/framework/API docs — that is not a search.
 
 ## iOS apps
 

@@ -1,33 +1,14 @@
 {
   "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["@anthropic/mcp-server-playwright"]
-    },
-    "context7": {
-      "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
-    },
-    "fetch": {
-      "command": "uvx",
-      "args": ["mcp-server-fetch"]
-    },
-    "mobbin": {
-      "type": "http",
-      "url": "https://api.mobbin.com/mcp"
-    },
-    "tavily-remote-mcp": {
-      "type": "http",
-      "url": "https://mcp.tavily.com/mcp/"
-    },
-    "apple-docs": {
-      "command": "npx",
-      "args": ["-y", "@kimsungwhee/apple-docs-mcp@latest"]
-    },
     "telegram": {
       "type": "stdio",
       "command": "uv",
-      "args": ["--directory", "${HOME}/code/mcp-servers/telegram-mcp", "run", "tg-mcp-server"],
+      "args": [
+        "--directory",
+        "${HOME}/code/mcp-servers/telegram-mcp",
+        "run",
+        "tg-mcp-server"
+      ],
       "env": {
         "TG_MCP_READONLY": "0",
         "TG_MCP_ALLOWLIST": "${TG_MCP_ALLOWLIST}"
