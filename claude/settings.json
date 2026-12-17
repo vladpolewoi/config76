@@ -168,7 +168,7 @@
   "outputStyle": "Terse",
   "bashOutputMaxChars": 8000,
   "autoCompactWindow": 300000,
-  "skillListingBudgetFraction": 0.002,
+  "skillListingBudgetFraction": 0.004,
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Google Drive"
@@ -191,5 +191,36 @@
     {
       "serverName": "claude.ai Mobbin"
     }
-  ]
+  ],
+  "skillOverrides": {
+    "dataviz": "name-only",
+    "claude-api": "name-only",
+    "code-review": "name-only",
+    "simplify": "name-only",
+    "security-review": "name-only",
+    "run": "name-only",
+    "loop": "name-only",
+    "schedule": "name-only",
+    "workflow-authoring": "name-only",
+    "plugin-authoring": "name-only",
+    "claude-approvals": "name-only",
+    "eval-builder": "name-only",
+    "keybindings-help": "name-only",
+    "fewer-permission-prompts": "name-only",
+    "pdf": "name-only",
+    "docx": "name-only",
+    "pptx": "name-only",
+    "xlsx": "name-only",
+    "skill-creator": "name-only",
+    "anthropic-skills:deep-research": "name-only",
+    "steward": "user-invocable-only",
+    "ship": "user-invocable-only",
+    "android-widget-builder": "off",
+    "iphone-widget-builder": "off",
+    "built-in-browser": "off",
+    "computer-use": "off",
+    "import-memory": "off",
+    "google-workspace": "off",
+    "docs": "off"
+  }
 }
