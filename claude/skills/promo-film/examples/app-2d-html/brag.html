@@ -1,0 +1,462 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reference76 brag</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:InterD;src:url(fonts/InterDisplay-Medium.ttf);font-weight:500}
+@font-face{font-family:InterD;src:url(fonts/InterDisplay-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMonoNerdFontMono-Regular.ttf);font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMonoNerdFontMono-Medium.ttf);font-weight:500}
+:root{
+  --bg:#0D0D0C;--s1:#171715;--s2:#22221F;--s3:#2C2C28;--line:#2E2E2A;
+  --t1:#F3F0E8;--t2:#A8A498;--t3:#6F6C64;--acc:#9CC7FF;--ink:#071321;--ok:#7FD8A6;
+  --c1:#1A7F9E;--c2:#C56127;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden}
+body{font-family:Inter,sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.glow{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(156,199,255,.10),rgba(156,199,255,0));}
+.scene{position:absolute;inset:0;opacity:0}
+.mono{font-family:Mono,monospace}
+/* left text column */
+.copy{position:absolute;left:150px;top:0;width:820px}
+.label{font-family:Mono;font-size:26px;letter-spacing:.02em;color:var(--t3);margin-bottom:26px}
+.label b{color:var(--acc);font-weight:500}
+.h1{font-family:InterD;font-weight:600;font-size:78px;line-height:1.06;letter-spacing:-.022em}
+.h1 .l{display:block}
+.h1 .dim{color:var(--t2)}
+/* phone */
+.phone{position:absolute;width:430px;height:932px;border-radius:58px;overflow:hidden;background:var(--bg);
+  transform-origin:0 0;box-shadow:0 0 0 10px #1B1B19,0 0 0 11px #3A3A35}
+.island{position:absolute;left:152px;top:11px;width:126px;height:37px;border-radius:20px;background:#000;z-index:20}
+.sbar{position:absolute;left:0;right:0;top:0;height:54px;z-index:19;color:#fff}
+.sbar .tm{position:absolute;left:50px;top:17px;font-weight:600;font-size:17px}
+.sbar svg{position:absolute;top:19px}
+.ph-pt{position:absolute;left:0;top:0;width:430px}
+/* hook card */
+.card{position:absolute;width:189px;transform-origin:0 0}
+.card .thumb{width:189px;height:290px;border-radius:14px;overflow:hidden;background:var(--s2)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tt{font-size:15px;font-weight:500;line-height:1.3;margin-top:9px;padding:0 2px;color:var(--t1)}
+.card .vl{font-size:14px;margin-top:6px;padding:0 2px;color:var(--t1);height:18px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-family:Mono;font-size:11px;color:var(--t3);margin-top:8px;padding:0 2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* verdict big */
+.big-verdict{font-family:InterD;font-weight:500;font-size:132px;letter-spacing:-.03em;line-height:1}
+.big-verdict .h{color:var(--t2)}
+.big-sub{font-family:Mono;font-size:34px;color:var(--t2);margin-top:26px;display:flex;align-items:center}
+#hsq{display:inline-flex;gap:8px;margin-right:22px}
+#hsq i{display:block;width:22px;height:22px;border-radius:5px;background:#45433d}
+/* mark lockup */
+.lockup{position:absolute;display:flex;align-items:center;gap:34px;transform-origin:50% 50%}
+.word{font-family:InterD;font-weight:600;font-size:148px;letter-spacing:-.035em;line-height:1}
+.tag{position:absolute;left:0;right:0;text-align:center;font-family:InterD;font-weight:500;font-size:54px;letter-spacing:-.015em;color:var(--t1)}
+.subm{position:absolute;left:0;right:0;text-align:center;font-family:Mono;font-size:26px;color:var(--t3)}
+.subm b{color:var(--t2);font-weight:400}
+/* share sheet */
+.reel{position:absolute;inset:0;background:#000}
+.reel img{position:absolute;left:-210px;top:0;height:640px;width:auto;filter:brightness(.62) saturate(.9)}
+.reel .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5))}
+.sheet{position:absolute;left:0;right:0;top:470px;height:470px;background:var(--s1);border-radius:24px 24px 0 0;padding:0 20px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:9px auto 24px}
+.head{display:flex;gap:16px;align-items:flex-start}
+.sthumb{position:relative;width:56px;height:72px;border-radius:10px;flex:none}
+.sthumb .im{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.sthumb .im img{width:100%;height:100%;object-fit:cover}
+.tick{position:absolute;right:-7px;bottom:-7px;width:22px;height:22px}
+.hcol{flex:1;min-width:0}
+.saved{font-size:17px;font-weight:500;color:var(--t1)}
+.stitle{font-size:15px;color:var(--t2);line-height:1.3;margin-top:5px}
+.smeta{font-family:Mono;font-size:12px;color:var(--t3);margin-top:7px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.undo{font-size:17px;color:var(--t1);margin-top:2px}
+.cd{display:flex;align-items:center;gap:12px;margin-top:22px}
+.cd .bar{flex:1;height:3px;border-radius:2px;background:var(--s3);position:relative;overflow:hidden}
+.cd .fill{position:absolute;left:0;top:0;bottom:0;background:var(--t3);border-radius:2px}
+.cd .n{font-family:Mono;font-size:12px;color:var(--t3);min-width:48px;text-align:right}
+.colrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+.colrow .a{font-size:13px;color:var(--t3)} .colrow .b{font-size:15px;color:var(--t2)}
+.chips{display:flex;gap:8px;margin-top:14px;white-space:nowrap;overflow:hidden;width:410px}
+.chip{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--s2);color:var(--t2);font-size:15px;flex:none}
+.chip.sel{background:var(--t1);color:var(--bg);font-weight:500}
+.note{margin-top:18px;background:var(--s2);border-radius:16px;padding:16px;height:92px}
+.note .ph{font-size:17px;color:var(--t3)} .note .tx{font-size:17px;color:var(--t1)}
+.note .hint{font-size:13px;color:var(--t3);margin-top:12px;display:flex;gap:7px;align-items:center}
+.caret{display:inline-block;width:2px;height:20px;background:var(--acc);vertical-align:-4px;margin-left:1px}
+.btns{display:flex;gap:12px;margin-top:20px}
+.btn{height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px;font-weight:500}
+.btn.sec{width:150px;background:var(--s2);color:var(--t1)}
+.btn.pri{flex:1;background:var(--acc);color:var(--ink)}
+.home{position:absolute;left:150px;bottom:8px;width:130px;height:5px;border-radius:3px;background:var(--t1)}
+.touch{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(243,240,232,.35);border:2px solid rgba(243,240,232,.6);opacity:0;z-index:30}
+/* terminal */
+.term{position:absolute;left:990px;top:270px;width:840px;background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.term .tb{height:52px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:12px;font-family:Mono;font-size:18px;color:var(--t3)}
+.term .body{padding:24px 30px 28px;font-family:Mono;font-size:22.5px;line-height:1.7;color:var(--t2)}
+.term .ln{opacity:0;white-space:pre}
+.term .p{color:var(--t1)}
+.term .g{color:var(--ok)}
+.term .w{color:var(--t1)}
+.term .s{color:var(--t3)}
+.sq{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:6px;background:var(--s3);vertical-align:-1px}
+.report{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--t1);font-weight:500}
+.report .k{color:var(--acc)}
+/* detail */
+.nav{position:absolute;top:62px;left:20px;right:20px;height:40px}
+.circ{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--s1);display:flex;align-items:center;justify-content:center}
+.hero{position:absolute;left:20px;top:114px;width:390px;height:280px;border-radius:16px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.dt{position:absolute;left:20px;top:414px;width:390px;font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.dmeta{position:absolute;left:20px;top:486px;font-family:Mono;font-size:12px;color:var(--t3);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.dchips{position:absolute;left:20px;top:514px;display:flex;gap:8px}
+.track{position:absolute;left:20px;top:568px;width:390px;display:flex;align-items:center;font-size:15px;color:var(--t3);gap:10px}
+.track .ln2{flex:1;height:1px;background:var(--line)}
+.track .st{display:flex;align-items:center;gap:7px}
+.track .o{width:9px;height:9px;border-radius:50%;background:var(--t3)}
+.sl{font-size:13px;color:var(--t3)}
+.player{position:absolute;left:20px;top:636px;width:390px;height:56px;border-radius:16px;background:var(--s1);display:flex;align-items:center;padding:0 16px 0 8px;gap:12px}
+.pbtn{width:40px;height:40px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:30px}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--t3)}
+.transcript{position:absolute;left:20px;top:708px;width:390px;font-size:17px;line-height:1.45;color:var(--t2)}
+.panel{position:absolute;left:20px;top:820px;width:390px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel .hd{display:flex;justify-content:space-between;align-items:baseline}
+.panel .hd .a{font-size:15px;color:var(--t2);display:flex;gap:8px;align-items:center}
+.panel .hd .b{font-family:Mono;font-size:12px;color:var(--t3)}
+.vrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px}
+.vk{font-size:28px;font-weight:500;transform-origin:0 100%;display:inline-block}
+.vc{font-family:Mono;font-size:12px;color:var(--t2);margin-top:6px}
+.grades{display:flex;gap:18px}
+.grades .g{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:14px}
+.grades .g s{font-family:Mono;font-size:11px;color:var(--t3);text-decoration:none}
+.grades .g u{font-family:Mono;font-size:17px;color:var(--t1);text-decoration:none}
+.why{font-size:17px;line-height:1.4;margin-top:20px;color:var(--t1)}
+.kl{margin-top:20px}
+.kept{display:flex;gap:12px;font-size:17px;line-height:1.35;color:var(--t2);margin-top:12px}
+.kept .d{color:var(--t3)}
+.land{display:flex;align-items:center;gap:12px;height:40px;font-size:17px}
+.land .r{margin-left:auto;font-family:Mono;font-size:12px;color:var(--t3)}
+.dbot{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--bg);border-top:1px solid var(--line);padding:14px 20px 0}
+.dbot .btn{background:var(--s2);color:var(--t1);width:100%}
+</style></head>
+<body><div id="stage">
+<div class="glow" id="glow" style="width:1400px;height:1400px;left:260px;top:-160px;opacity:0"></div>
+
+<!-- 1 HOOK -->
+<div class="scene" id="s1">
+  <div class="copy" style="top:300px">
+    <div class="h1"><span class="l" id="h1a">Claude watched</span><span class="l" id="h1b">the reel you saved.</span></div>
+    <div style="margin-top:84px" id="bv">
+      <div class="big-verdict"><span id="bv1">Skip</span><span class="h" id="bv2"> · hype</span></div>
+      <div class="big-sub" id="bvs"><span id="hsq"></span><span id="hsqt">0 of 8 claims kept</span></div>
+    </div>
+  </div>
+  <div class="card" id="hcard" style="left:1250px;top:92px">
+    <div class="thumb"><img id="hthumb" src="assets/hype-camera.jpg"></div>
+    <div id="hbody">
+    <div class="tt">The one camera setting pros don’t want you to know</div>
+    <div class="vl" id="hvl"><span id="hvl1">Skip · hype, 0 of 8</span></div>
+    <div class="meta"><span><span class="dot" style="background:var(--c2)"></span>Photo</span><span>№231</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 REVEAL -->
+<div class="scene" id="s2">
+  <div class="lockup" id="lk2" style="left:0;top:330px;width:1920px;justify-content:center">
+    <svg id="mk2" width="168" height="168" viewBox="140 470 330 240"><g id="mk2g"></g></svg>
+    <div class="word" id="wd2">Reference76</div>
+  </div>
+  <div class="tag" id="tg2" style="top:560px">Your saved reels, read by Claude Code.</div>
+  <div class="subm" id="sm2" style="top:660px">iPhone <b>·</b> share sheet <b>·</b> Claude Code via MCP</div>
+</div>
+
+<!-- 3 SAVE -->
+<div class="scene" id="s3">
+  <div class="copy" style="top:350px">
+    <div class="label" id="lb3"><b>01</b> · save</div>
+    <div class="h1"><span class="l" id="h3a">Share any reel.</span><span class="l dim" id="h3b">Say why you saved it.</span></div>
+  </div>
+  <div class="phone" id="ph3">
+    <div class="reel"><img src="assets/hero-desk.jpg"><div class="grad"></div></div>
+    <div class="island"></div>
+    <div class="sbar"><div class="tm">9:41</div>SBAR</div>
+    <div class="sheet" id="sheet">
+      <div class="grab"></div>
+      <div class="head">
+        <div class="sthumb"><div class="im"><img src="assets/hero-desk.jpg"></div>
+          <svg class="tick" viewBox="0 0 22 22"><circle id="tkc" cx="11" cy="11" r="11" fill="#7FD8A6"/><path id="tkp" d="M6.5 11.3l3 3 6-6.4" fill="none" stroke="#071321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15" stroke-dashoffset="15"/></svg>
+        </div>
+        <div class="hcol">
+          <div class="saved">Saved to Video editing</div>
+          <div class="stitle">3 transitions every editor should know (no plugins)</div>
+          <div class="smeta">IGICON<span>№249 · instagram.com/reel · @cutsbyana</span></div>
+        </div>
+        <div class="undo">Undo</div>
+      </div>
+      <div class="cd"><div class="bar"><div class="fill" id="cdf"></div></div><div class="n" id="cdn">3 s</div></div>
+      <div class="colrow"><span class="a">Collection</span><span class="b">+ New</span></div>
+      <div class="chips">
+        <div class="chip sel"><span class="dot" style="background:var(--c1)"></span>Video editing</div>
+        <div class="chip"><span class="dot" style="background:var(--t3)"></span>Claude workflow</div>
+        <div class="chip"><span class="dot" style="background:var(--c2)"></span>Photo</div>
+      </div>
+      <div class="note" id="note">
+        <div class="ph" id="nph">Why did you save this?</div>
+        <div class="tx" id="ntx" style="display:none"><span id="ntxt"></span><span class="caret" id="caret"></span></div>
+        <div class="hint" id="nhint">MICSM<span>Tap the keyboard mic to dictate</span></div>
+      </div>
+      <div class="btns">
+        <div class="btn sec">MIC Voice note</div>
+        <div class="btn pri" id="done3">CHECK Done</div>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="touch" id="touch3"></div>
+  </div>
+</div>
+
+<!-- 4 READ -->
+<div class="scene" id="s4">
+  <div class="copy" style="top:350px;width:800px">
+    <div class="label" id="lb4"><b>02</b> · read</div>
+    <div class="h1"><span class="l" id="h4a">Claude Code reads it,</span><span class="l dim" id="h4b">checks every claim.</span></div>
+  </div>
+  <div class="term" id="term">
+    <div class="tb">TERMICON<span>claude</span><span style="margin-left:auto">~/vault76</span></div>
+    <div class="body"><div class="ln" id="t0"><span class="g">›</span> <span class="p" id="t0t"></span><span class="caret" id="tcaret" style="height:22px;vertical-align:-4px"></span></div>
+<div class="ln" id="t1"><span class="g">●</span> <span class="w">reference76</span> · list_items(status: "ingest")</div>
+<div class="ln s" id="t2">  ⎿ 5 items in Ingest, oldest first</div>
+<div class="ln" id="t3"><span class="g">●</span> <span class="w">ig-extract</span> №249 · reel 0:58</div>
+<div class="ln s" id="t4">  ⎿ transcribed · 11 claims</div>
+<div class="ln" id="t5"><span class="g">●</span> <span class="w">kb-ingest gate</span>  <span id="sqs"></span></div>
+<div class="ln s" id="t6">  ⎿ 4 of 11 claims kept · real</div>
+<div class="ln" id="t7"><span class="g">●</span> <span class="w">reference76</span> · save_result(№249)</div>
+<div class="ln report" id="t8">№249 · <span class="k">Keep</span> · 4 of 11 kept → Playbook — Gestures &amp; Drag</div></div>
+  </div>
+</div>
+
+<!-- 5 KEEP -->
+<div class="scene" id="s5">
+  <div class="copy" style="top:350px">
+    <div class="label" id="lb5"><b>03</b> · keep</div>
+    <div class="h1"><span class="l" id="h5a">Only what survives</span><span class="l dim" id="h5b">lands in your notes.</span></div>
+  </div>
+  <div class="phone" id="ph5">
+    <div class="ph-pt" id="scroll5">
+      <div class="nav"><div class="circ" style="left:0">BACK</div><div class="circ" style="right:52px">OUT</div><div class="circ" style="right:0">MORE</div></div>
+      <div class="hero"><img src="assets/hero-desk.jpg"></div>
+      <div class="dt">3 transitions every editor should know (no plugins)</div>
+      <div class="dmeta">IGICON<span>№249 · @cutsbyana · reel 0:58 · saved 14:02</span></div>
+      <div class="dchips"><div class="chip" style="color:var(--t1)"><span class="dot" style="background:var(--c1)"></span>Video editing</div><div class="chip">Move…</div></div>
+      <div class="track"><div class="st"><span class="o" id="tr1"></span><span>Inbox</span></div><div class="ln2"></div><div class="st"><span class="o" id="tr2"></span><span>Ingest</span></div><div class="ln2"></div><div class="st" id="trd"><span class="o" id="tr3"></span><span id="tr3t">Done</span></div></div>
+      <div class="sl" style="position:absolute;left:20px;top:612px">Your note</div>
+      <div class="player"><div class="pbtn">PLAY</div><div class="wave" id="wave"></div><div class="mono" style="font-size:12px;color:var(--t2)">0:14</div></div>
+      <div class="transcript">“The whip pan at the start — try it on the Lisbon b-roll. And the speed ramp around forty seconds, that’s the one for the intro.”</div>
+      <div class="panel" id="panel">
+        <div class="hd"><span class="a">TERMSM Claude · kb-ingest</span><span class="b">just now</span></div>
+        <div class="vrow">
+          <div><span class="vk" id="vk">Keep</span><div class="vc" id="vc">4 of 11 claims kept · real</div></div>
+          <div class="grades" id="grades"><div class="g"><s>A</s><u>7</u></div><div class="g"><s>C</s><u>6</u></div><div class="g"><s>N</s><u>8</u></div><div class="g"><s>F</s><u>9</u></div></div>
+        </div>
+        <div class="why" id="why">A working editor cutting her own timeline: every transition is shown on real footage, and nothing is sold.</div>
+        <div class="kl sl" id="klab">Kept</div>
+        <div class="kept" id="k1"><span class="d">—</span><span>Whip pan: blur both clips 4 frames, cut on peak motion</span></div>
+        <div class="kept" id="k2"><span class="d">—</span><span>Speed ramp 100 → 400 → 100 % on ease curves</span></div>
+        <div class="kept" id="k3"><span class="d">—</span><span>Shoot 60 fps so the ramp stays smooth</span></div>
+        <div class="kl sl" id="llab" style="margin-bottom:4px">Landed in</div>
+        <div class="land" id="l1">BOOK<span>Playbook — Gestures &amp; Drag</span><span class="r">+2 rules</span></div>
+        <div class="land" id="l2">BOOK<span>Motion Timing &amp; Transitions</span><span class="r">+2 rules</span></div>
+      </div>
+    </div>
+    <div class="dbot"><div class="btn">REOPEN Reopen</div></div>
+  </div>
+</div>
+
+<!-- 6 OUTRO -->
+<div class="scene" id="s6">
+  <div class="lockup" id="lk6" style="left:0;top:300px;width:1920px;justify-content:center">
+    <svg id="mk6" width="168" height="168" viewBox="140 470 330 240"><g id="mk6g"></g></svg>
+    <div class="word" id="wd6">Reference76</div>
+  </div>
+  <div class="tag" id="tg6" style="top:540px;font-size:72px;font-weight:600;letter-spacing:-.02em">Save now. <span style="color:var(--t2)">Think later.</span></div>
+  <div class="subm" id="sm6" style="top:670px">iPhone app <b>+</b> MCP server for Claude Code</div>
+</div>
+</div>
+
+<script>
+// ---------- icons ----------
+const I = {
+  SBAR: `<svg style="right:96px" width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+         <svg style="right:69px" width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.5l2.4-2.6a3.4 3.4 0 0 0-4.8 0z" fill="#fff"/><path d="M3.6 6.4a7 7 0 0 1 9.8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 3.6a10.7 10.7 0 0 1 15 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+         <svg style="right:36px" width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".45" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.3" width="1.6" height="4.4" rx=".8" fill="#fff" fill-opacity=".45"/></svg>`,
+  IGICON: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="13" height="13" rx="4"/><circle cx="8" cy="8" r="3"/><circle cx="12" cy="4" r=".6" fill="currentColor"/></svg>`,
+  MICSM: `<svg width="12" height="14" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.5" y="1" width="5" height="9" rx="2.5"/><path d="M1 7.5a5 5 0 0 0 10 0M6 12.5V15"/></svg>`,
+  MIC: `<svg width="16" height="20" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.5" y="1" width="5" height="9" rx="2.5"/><path d="M1 7.5a5 5 0 0 0 10 0M6 12.5V15"/></svg>`,
+  CHECK: `<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5l5 5L16.5 1.5"/></svg>`,
+  TERMICON: `<svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#A8A498" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="20" height="16" rx="3"/><path d="M5.5 6l3 3-3 3M11 12h5"/></svg>`,
+  TERMSM: `<svg width="16" height="13" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="20" height="16" rx="3"/><path d="M5.5 6l3 3-3 3M11 12h5"/></svg>`,
+  BACK: `<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#F3F0E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5L2 8l6 6.5"/></svg>`,
+  OUT: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#F3F0E8" stroke-width="1.8" stroke-linecap="round"><path d="M2 12L12 2M4.5 2H12v7.5"/></svg>`,
+  MORE: `<svg width="16" height="4" viewBox="0 0 16 4" fill="#F3F0E8"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="14" cy="2" r="1.6"/></svg>`,
+  PLAY: `<svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#071321" stroke-width="1.8" stroke-linejoin="round"><path d="M2 1.8v12.4L12.5 8z"/></svg>`,
+  BOOK: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A8A498" stroke-width="1.4"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5"/><path d="M5 1.5v13M7.5 5h4.5M7.5 8h4.5"/></svg>`,
+  REOPEN: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a6 6 0 1 0 1.8-4.3"/><path d="M2.5 2v4h4"/></svg>`,
+};
+document.body.innerHTML = document.body.innerHTML.replace(/\b(SBAR|IGICON|MICSM|MIC|CHECK|TERMICON|TERMSM|BACK|OUT|MORE|PLAY|BOOK|REOPEN)\b/g, (m)=>I[m]);
+
+// № mark (geometry from the R3 icon board)
+const MARK = `<polygon points="152,697 152,487 191,487 290,637 290,487 328,487 328,697 290,697 190,547 190,697" fill="#F3F0E8"/>
+  <circle cx="407" cy="510" r="48" fill="none" stroke="#9CC7FF" stroke-width="24"/>
+  <rect x="359" y="590" width="96" height="23" rx="4" fill="#9CC7FF"/>`;
+document.getElementById('mk2g').innerHTML = MARK;
+document.getElementById('mk6g').innerHTML = MARK;
+
+// waveform bars (deterministic)
+(function(){ const w=document.getElementById('wave'); let h='';
+  for(let i=0;i<32;i++){ const v=0.25+0.75*Math.abs(Math.sin(i*1.7)*Math.cos(i*0.53)); const lit=i<11;
+    h+=`<i style="height:${Math.round(6+v*22)}px;background:${lit?'#9CC7FF':'#4a4842'}"></i>`;} w.innerHTML=h; })();
+// gate squares
+(function(){ let h=''; for(let i=0;i<8;i++) h+=`<i id="hq${i}"></i>`; document.getElementById('hsq').innerHTML=h; })();
+(function(){ let h=''; for(let i=0;i<11;i++) h+=`<span class="sq" id="q${i}"></span>`; document.getElementById('sqs').innerHTML=h; })();
+
+// ---------- time helpers ----------
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin = (t,a,d)=>cl((t-a)/d);
+const eOut = x=>1-Math.pow(1-x,3);
+const eIn = x=>x*x*x;
+const eIO = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack = x=>{const c1=1.3,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const mix=(a,b,p)=>a+(b-a)*p;
+function st(el, o){ if(typeof el==='string') el=$(el); for(const k in o) el.style[k]=o[k]; }
+// standard "in": fade + rise
+function rise(el, t, a, d=.45, dy=26){ const p=eOut(lin(t,a,d)); st(el,{opacity:p, transform:`translateY(${(1-p)*dy}px)`}); return p; }
+// scene envelope: content out over the last `out` seconds (fade + drift up)
+function sceneOut(t, end, out=.3){ const p=eIn(lin(t,end-out,out)); return {o:1-p, y:-22*p}; }
+
+const SCENES=[['s1',0,4],['s2',4,7],['s3',7,11],['s4',11,15],['s5',15,19],['s6',19,22.05]];
+
+function renderAt(t){
+  for(const [id,a,b] of SCENES){ const on = t>=a && t<b; st(id,{opacity:on?1:0, display:on?'block':'none'}); }
+  // ambient glow follows the composition
+  let g=0, gx=260, gy=-160;
+  if(t<4){ g=.8*eOut(lin(t,0,.6)); gx=600; gy=-200; }
+  else if(t<7){ g=1; gx=260; gy=-160; } else if(t<19){ g=.9; gx=700; gy=-120; } else { g=1; gx=260; gy=-190; }
+  st('glow',{opacity:g, left:gx+'px', top:gy+'px'});
+
+  // ---------- 1 HOOK 0–4 ----------
+  if(t<4){
+    const E=sceneOut(t,4,.32); st('s1',{opacity:E.o, transform:`translateY(${E.y}px)`});
+    rise('h1a',t,.05,.45); rise('h1b',t,.2,.45);
+    // card rises, slow push
+    const cp=eOut(lin(t,0,.6)); const sc=2.18*(1+.025*lin(t,0,4));
+    st('hcard',{opacity:cp, transform:`translateY(${(1-cp)*60}px) scale(${sc})`});
+    // verdict at 1.0 (beat 2)
+    const v=lin(t,1.0,.28), vE=eOut(v);
+    st('bv1',{opacity:vE, display:'inline-block', transform:`translateY(${(1-vE)*30}px) scale(${mix(1.12,1,eBack(v))})`, transformOrigin:'0 100%'});
+    const v2=eOut(lin(t,1.12,.3)); st('bv2',{opacity:v2});
+    st('bvs',{opacity:1}); rise('hsqt',t,1.25,.4,12);
+    for(let i=0;i<8;i++){ const q=lin(t,1.25+i*.0625,.12); st('hq'+i,{opacity:eOut(q), transform:`scale(${q<=0?.4:mix(1.35,1,eOut(q))})`}); }
+    // the card turns into a Skip: dims + desaturates, verdict line replaces the note
+    const d=eOut(lin(t,1.0,.45));
+    st('hthumb',{filter:`grayscale(${.85*d}) brightness(${1-.45*d})`});
+    st('hbody',{opacity:1-.45*d});
+    st('hvl1',{opacity:d});
+  }
+
+  // ---------- 2 REVEAL 4–7 ----------
+  if(t>=4 && t<7){
+    const E=sceneOut(t,7,.3); st('s2',{opacity:E.o, transform:`translateY(${E.y}px)`});
+    const m=lin(t,4.02,.55); const ms=mix(1.18,1,eOut(m));
+    st('mk2',{opacity:eOut(lin(t,4.02,.3)), transform:`scale(${ms})`});
+    const w=eOut(lin(t,4.18,.5)); st('wd2',{opacity:w, transform:`translateX(${(1-w)*-28}px)`, clipPath:`inset(0 ${(1-w)*100}% 0 0)`});
+    const ls=1-.025*lin(t,4.6,2.4); st('lk2',{transform:`scale(${ls})`});
+    rise('tg2',t,4.25,.35,20); rise('sm2',t,4.5,.4,14);
+  }
+
+  // ---------- 3 SAVE 7–11 ----------
+  if(t>=7 && t<11){
+    const s=t-7; const E=sceneOut(t,11,.32); st('s3',{opacity:E.o, transform:`translateY(${E.y}px)`});
+    rise('lb3',t,7.08,.4,16); rise('h3a',t,7.16,.45); rise('h3b',t,7.32,.45);
+    const pp=eOut(lin(s,0,.55)); const S=1.5;
+    const dr=lin(s,0,4); st('ph3',{opacity:pp, transform:`translate(${1130-6*dr}px, ${-338 + (1-pp)*80 - 14*dr}px) scale(${S*(1+.012*dr)})`});
+    // sheet slides up (already saved)
+    const sh=lin(s,.18,.5); st('sheet',{transform:`translateY(${(1-eBack(sh))*470}px)`});
+    // tick: fill 200ms then stroke 250ms
+    const f=eOut(lin(s,.75,.2)); st('tkc',{opacity:f, transform:`scale(${.4+.6*f})`, transformOrigin:'11px 11px'});
+    st('tkp',{strokeDashoffset: 15*(1-eOut(lin(s,.95,.25)))});
+    // countdown 3 s, any touch pauses it (tap at 1.5)
+    const tap=1.5; const run=cl(Math.min(s,tap)-.75,0,3); const rem=3-run;
+    st('cdf',{width:(rem/3*100)+'%'});
+    $('cdn').textContent = s>=tap ? 'paused' : Math.ceil(rem-1e-6)+' s';
+    // touch on the note field
+    const tp=lin(s,tap-.06,.42); st('touch3',{left:'150px', top:(470+228)+'px', opacity: tp>0&&tp<1 ? (1-tp)*.9 : 0, transform:`scale(${.6+tp*.8})`});
+    const typed = 'Try the whip-pan on the Lisbon b-roll';
+    if(s>=tap+.12){ st('nph',{display:'none'}); st('ntx',{display:'block'}); st('nhint',{opacity:0});
+      const n=Math.floor(cl((s-(tap+.2))/1.15)*typed.length); $('ntxt').textContent=typed.slice(0,n);
+      st('caret',{opacity: (n<typed.length || Math.floor(s*2.2)%2===0)?1:0});
+    } else { st('nph',{display:'block'}); st('ntx',{display:'none'}); st('nhint',{opacity:1}); }
+    // Done pressed (0.97 + dim at touch-down)
+    const dp = s>=3.125 && s<3.4 ? 1 : 0;
+    st('done3',{transform:`scale(${dp?.97:1})`, filter:`brightness(${dp?.82:1})`});
+    if(s>=3.1){ const tq=lin(s,3.1,.42); st('touch3',{left:'290px', top:(470+343)+'px', opacity:(1-tq)*.9, transform:`scale(${.6+tq*.8})`}); }
+  }
+
+  // ---------- 4 READ 11–15 ----------
+  if(t>=11 && t<15){
+    const s=t-11; const E=sceneOut(t,15,.32); st('s4',{opacity:E.o, transform:`translateY(${E.y}px)`});
+    rise('lb4',t,11.08,.4,16); rise('h4a',t,11.16,.45); rise('h4b',t,11.32,.45);
+    const wp=eOut(lin(s,0,.5)); const dr=lin(s,0,4); st('term',{opacity:wp, transform:`translateY(${(1-wp)*60 - 12*dr}px) scale(${1+.015*dr})`});
+    st('t0',{opacity:1});
+    const cmd='process my references'; const n=Math.floor(cl((s-.25)/.35)*cmd.length); $('t0t').textContent=cmd.slice(0,n);
+    st('tcaret',{opacity: s<.68 ? ((n<cmd.length || Math.floor(s*2.2)%2===0)?1:0) : 0});
+    const at=[.75,.875,1.0,1.125,1.25,1.875,2.0,2.125];
+    for(let i=1;i<=8;i++) rise('t'+i,s,at[i-1],.22,8);
+    // gate: 11 claims judged on a 32nd-note grid from 12.75; the 4 kept land on 16ths
+    const kept=new Set([0,2,4,6]);
+    for(let i=0;i<11;i++){ const ti=1.25+i*.0625; const q=$('q'+i);
+      if(s<ti){ q.style.background='#2C2C28'; q.style.transform='scale(1)'; }
+      else { const k=kept.has(i); const pp=eOut(lin(s,ti,.12));
+        q.style.background = k ? '#9CC7FF' : '#45433d'; q.style.transform=`scale(${k?1+.35*(1-pp):1})`; q.style.opacity = k?1:.8; }
+    }
+  }
+
+  // ---------- 5 KEEP 15–19 ----------
+  if(t>=15 && t<19){
+    const s=t-15; const E=sceneOut(t,19,.32); st('s5',{opacity:E.o, transform:`translateY(${E.y}px)`});
+    rise('lb5',t,15.08,.4,16); rise('h5a',t,15.16,.45); rise('h5b',t,15.32,.45);
+    const pp=eOut(lin(s,0,.55)); const S=1.5;
+    const dr=lin(s,0,4); st('ph5',{opacity:pp, transform:`translate(${1130-6*dr}px, ${-338+(1-pp)*80 - 14*dr}px) scale(${S*(1+.012*dr)})`});
+    // scroll from the status track down to the result panel
+    const sc=mix(300,520,eIO(lin(s,.15,.8))); st('scroll5',{transform:`translateY(${-sc}px)`});
+    // status track: Done lights
+    const dn=lin(s,.2,.2); st('tr3',{background: dn>0?'#9CC7FF':'#6F6C64', transform:`scale(${1+.5*Math.sin(Math.PI*dn)})`}); st('tr3t',{color: dn>0?'#F3F0E8':'#6F6C64'});
+    st('tr1',{background:'#6F6C64'}); st('tr2',{background:'#6F6C64'});
+    // panel rows
+    rise('panel',s,.3,.35,24); rise('vk',s,.42,.3,10);
+    // verdict settles 1 -> 1.03 -> 1 (moment spring)
+    const vs=lin(s,.75,.55); const bump = vs>0&&vs<1 ? .045*Math.sin(Math.PI*vs)*(1-.3*vs) : 0;
+    $('vk').style.transform += ` scale(${1+bump})`;
+    rise('vc',s,.5,.3,8); rise('grades',s,.55,.35,8);
+    rise('why',s,.68,.35,10); rise('klab',s,.84,.3,8);
+    rise('k1',s,.92,.3,8); rise('k2',s,1.02,.3,8); rise('k3',s,1.12,.3,8);
+    rise('llab',s,1.26,.3,8); rise('l1',s,1.34,.3,8); rise('l2',s,1.42,.3,8);
+  }
+
+  // ---------- 6 OUTRO 19–22 ----------
+  if(t>=19){
+    st('s6',{opacity:1, transform:'none'});
+    const m=lin(t,19.02,.55); st('mk6',{opacity:eOut(lin(t,19.02,.3)), transform:`scale(${mix(1.18,1,eOut(m))})`});
+    const w=eOut(lin(t,19.15,.5)); st('wd6',{opacity:w, transform:`translateX(${(1-w)*-28}px)`, clipPath:`inset(0 ${(1-w)*100}% 0 0)`});
+    rise('tg6',t,19.38,.45,20); rise('sm6',t,19.62,.45,14);
+    st('lk6',{transform:`scale(${1-.02*lin(t,19.6,2.4)})`});
+  }
+}
+window.renderAt = renderAt;
+window.brReady = (async()=>{ await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); return true; })();
+const qs=new URLSearchParams(location.search); if(qs.has('t')) { window.brReady.then(()=>renderAt(parseFloat(qs.get('t')))); }
+</script>
+</body></html>

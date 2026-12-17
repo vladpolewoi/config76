@@ -19,6 +19,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
     hl.exec_cmd("python3 " .. home .. "/code/redline76/arch/redline76d.py")
     hl.exec_cmd(scripts .. "/graph76-desk.sh --preload")
+    hl.exec_cmd(scripts .. "/office76-popup.sh --preload")
 end)
 
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
@@ -93,6 +94,17 @@ hl.window_rule({
     workspace = "special:tasks silent",
     float     = true,
     size      = { "monitor_w*0.7", "monitor_h*0.7" },
+    center    = true,
+})
+
+-- office76 popup (Super+O): Chrome --app window parked on special:office, floating, near-fullscreen
+hl.window_rule({
+    name  = "office76-popup",
+    match = { class = "^(chrome-127\\.0\\.0\\.1__-Default)$" },
+
+    workspace = "special:office silent",
+    float     = true,
+    size      = { "monitor_w*0.92", "monitor_h*0.92" },
     center    = true,
 })
 
@@ -197,3 +209,6 @@ hl.bind("SUPER + P", run("bash " .. home .. "/.local/scripts/launch-project.sh")
 
 -- graph76 Desk popup
 hl.bind("SUPER + T", run(scripts .. "/graph76-desk.sh"))
+
+-- office76 popup: live Claude sessions
+hl.bind("SUPER + O", run(scripts .. "/office76-popup.sh"))

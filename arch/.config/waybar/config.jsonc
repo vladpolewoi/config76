@@ -12,6 +12,7 @@
     "custom/claude",
     "cpu",
     "memory",
+    "custom/gpu",
     "pulseaudio",
   ],
 
@@ -128,6 +129,13 @@
   "memory": {
     "interval": 30,
     "format": " {}%",
+    "max-length": 10,
+  },
+
+  "custom/gpu": {
+    "exec": "~/.config/waybar/scripts/gpu.sh",
+    "return-type": "json",
+    "interval": 10,
     "max-length": 10,
   },
 }

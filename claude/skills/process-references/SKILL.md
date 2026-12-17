@@ -108,6 +108,14 @@ into the vault. The data contract is `~/code/reference76/docs/SYNC.md`; the MCP 
   `project`, plus one line in that folder's `MEMORY.md`, which every session there loads). Each item: date, run,
   №, what landed where (files left uncommitted), what Vlad wants done. Sessions strike items when they act. In
   the repo itself, still only a new file + one appended line, checked with `git status`, never committed.
+- **A "scrape the whole channel" ask** (Vlad, run 12 + 14): the reel list needs his logged-in Chrome
+  (`list_connected_browsers` at the *start* of the run, ask him to connect if empty); the anonymous Instagram
+  profile API is refused by the auto-mode classifier (run 14), don't try it. With the shortcodes in hand:
+  `fetch-ig.py` under `systemd-run --user --setenv=PATH="$PATH"`, then `fill.sh` from `~/.cache/reference76-channels/`.
+  Zero browsers listed while Vlad says Chrome is on = the extension is bound to Claude Desktop's native host:
+  he runs `/chrome` in Claude Code. List from the **main profile grid**, not `/reels/` (it showed 23 of 55):
+  a page-side async loop (`scrollBy(0,600)`, 1.2 s waits, stop after 12 idle rounds) polled by a second call,
+  since one JS call over ~45 s times out.
 - An edit Vlad asks to *name* or keep "as a separate style" → a row in *Styles by name* at the top of
   [[Edits & Motion — Moodboard]].
 

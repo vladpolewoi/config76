@@ -83,7 +83,7 @@
   "model": "opus",
   "enableWorkflows": true,
   "enabledPlugins": {
-    "caveman@caveman": true,
+    "caveman@caveman": false,
     "swift-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
@@ -112,7 +112,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     },
     "claude-sonnet-5": {
       "effortLevel": "xhigh"
@@ -121,11 +121,12 @@
       "effortLevel": "xhigh"
     },
     "claude-fable-5-2": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
+  "theme": "dark-ansi",
   "agentPushNotifEnabled": true,
   "autoMode": {
     "soft_deny": [
@@ -161,5 +162,8 @@
       "Routine under ~/code/budget76-ios/ prefix: builds, tests, and ledger inspection via the documented iosdev/tools flows"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "outputStyle": "Concise",
+  "bashOutputMaxChars": 8000,
+  "autoCompactWindow": 300000
 }

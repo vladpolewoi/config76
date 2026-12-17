@@ -36,11 +36,13 @@ Do not switch the driver to Fable for "hard" work; raise effort instead —
 `xhigh`/`max` on Opus 5 costs a fraction of a Fable turn and usually closes the gap.
 Effort is the first lever, model is the last.
 
-**Fable 5.1 is never the driver.** It bills 2× Opus per token ($10/$50 vs $5/$25),
+**Fable 5.2 is never the driver.** It bills 2× Opus per token ($8/$40 vs Opus 5.5's $4/$20),
 its thinking is always on, and its turns run long — so in a loop it drains the weekly
 cap several times faster for work Opus finishes. Reach it only as a **one-shot
-subagent**: the Agent tool with `model: "fable"`, one at a time, with a self-contained
-brief, a bounded budget ("at most N render-and-look cycles") and a written report back.
+subagent**: the Agent tool with `subagent_type: "fable-52"` (`~/.claude/agents/fable-52.md`,
+pinned to `claude-fable-5-2` — the bare `model: "fable"` alias resolves to 5.1 here), one at
+a time, with a self-contained brief, a bounded budget ("at most N render-and-look cycles")
+and a written report back.
 **The consult MCP is retired** (2026-11-10: its key ran out of credit; Vlad: "use
 subagents and don't use consult stuff anymore") — never call `mcp__consult__consult`;
 the server code is archived in `mcp-servers/_archive/consult-mcp`.

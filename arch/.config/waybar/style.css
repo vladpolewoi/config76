@@ -34,6 +34,7 @@ window#waybar {
 #custom-claude,
 #cpu,
 #memory,
+#custom-gpu,
 #pulseaudio {
   margin-top: 10px;
   margin-bottom: 4px;
@@ -188,7 +189,7 @@ window#waybar {
 @keyframes claude-pulse { from { opacity: 0.25; } to { opacity: 1.0; } }
 @keyframes claude-flash { from { opacity: 0.15; } to { opacity: 1.0; } }
 
-/* ───────── joined pill: cpu | memory | pulseaudio ───────── */
+/* ───────── joined pill: cpu | memory | gpu | pulseaudio ───────── */
 #cpu {
   color: @bright-red;
   padding-left: 18px;
@@ -211,6 +212,21 @@ window#waybar {
     linear-gradient(160deg, alpha(@accent-yellow, 0.08), alpha(@fg, 0.00) 55%),
     linear-gradient(180deg, alpha(@surface-2, 0.34), alpha(@bg, 0.26));
 }
+#custom-gpu {
+  color: @bright-purple;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 12px;
+  border-radius: 0;
+  border-left-width: 0;
+  border-right-width: 0;
+  background-image:
+    linear-gradient(160deg, alpha(@accent-purple, 0.10), alpha(@fg, 0.00) 55%),
+    linear-gradient(180deg, alpha(@surface-2, 0.34), alpha(@bg, 0.26));
+}
+#custom-gpu.warn { color: @bright-yellow; }
+#custom-gpu.crit { color: @bright-red; }
+#custom-gpu.error { color: @fg-dim; opacity: 0.45; }
 #pulseaudio {
   color: @bright-cyan;
   min-width: 58px;
