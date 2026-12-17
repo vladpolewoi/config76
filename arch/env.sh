@@ -142,6 +142,18 @@ setup_claude() {
     done
   done
 
+  # Whole-dir links from the shared base (the file loop above skips dirs).
+  for name in output-styles; do
+    [[ -d "$shared/$name" ]] || continue
+    target="$to/$name"
+    if [[ -e "$target" && ! -L "$target" ]]; then
+      run mv "$target" "${target}.backup"
+      warn "Backed up existing" name "$name"
+    fi
+    run ln -sfn "$shared/$name" "$target"
+    info "Symlinked" name "$name"
+  done
+
   # Merge shared + platform MCP servers into ~/.claude.json (additive union).
   if [[ $DRY -eq 1 ]]; then
     skip "dry: merge-mcp.py $shared/mcp.json $overlay/mcp.json"

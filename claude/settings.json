@@ -84,7 +84,8 @@
   "enableWorkflows": true,
   "enabledPlugins": {
     "caveman@caveman": false,
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": true,
+    "design@synced": false
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -163,7 +164,8 @@
     ]
   },
   "voiceEnabled": true,
-  "outputStyle": "Concise",
+  "outputStyle": "Terse",
   "bashOutputMaxChars": 8000,
-  "autoCompactWindow": 300000
+  "autoCompactWindow": 300000,
+  "skillListingBudgetFraction": 0.004
 }
