@@ -78,6 +78,9 @@
     ],
     "ask": [
       "mcp__telegram__prepare_send"
+    ],
+    "deny": [
+      "Artifact*"
     ]
   },
   "model": "opus",

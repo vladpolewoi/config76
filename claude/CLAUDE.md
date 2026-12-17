@@ -70,7 +70,7 @@ instance — no per-query cost, no rate limit, no third party sees the queries.
 - Applies to research tasks, quick lookups, and doc-hunting alike.
 - **Subagents inherit this.** When spawning any agent that will search the web,
   say so in its prompt — a fresh agent defaults to `WebSearch` otherwise.
-- Fall back to `WebSearch` / Tavily / Brave only when searxng errors or returns
+- Fall back to `WebSearch` / Brave only when searxng errors or returns
   nothing usable, and say which query needed the fallback.
 
 ## iOS apps
